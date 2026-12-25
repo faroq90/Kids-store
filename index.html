@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PAT U MAT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --ink: #252940;
+      --muted: #5c6278;
+      --line: #e5ddd1;
+      --card-blue: #3b7dd8;
+      --card-red: #d9383a;
+      --card-yellow: #f2be22;
+      --card-pink: #dc5b8c;
+      --card-green: #45a86b;
+      --radius: 24px;
+      --shadow: 0 14px 34px rgba(37, 41, 64, 0.07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Noto Naskh Arabic", "Fredoka", "Plus Jakarta Sans", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(242, 190, 34, 0.18), transparent 28%),
+        radial-gradient(circle at 100% 0%, rgba(59, 125, 216, 0.16), transparent 30%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    body[dir="ltr"] { font-family: "Fredoka", "Plus Jakarta Sans", "Noto Naskh Arabic", system-ui, sans-serif; }
+    .ltr-num { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .container { width: min(1140px, 92vw); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(250, 247, 242, 0.94); backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--line);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; flex-wrap: wrap; }
+    .logo-lockup { font-weight: 700; font-size: 1.2rem; letter-spacing: 0.2px; }
+    .logo-lockup .pat { color: var(--card-blue); }
+    .logo-lockup .w { color: var(--card-yellow); margin: 0 2px; }
+    .logo-lockup .mat { color: var(--card-red); }
+    .lang-switch { display: flex; gap: 5px; background: #fff; padding: 4px; border-radius: 999px; border: 1.5px solid var(--line); flex-wrap: wrap; }
+    .lang-btn { border: 0; background: transparent; color: var(--muted); padding: 6px 12px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+    .lang-btn.active { background: var(--card-blue); color: #fff; }
+    section { padding: 20px 0; }
+    .card { background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 18px; align-items: stretch; }
+    .hero-slogan { font-weight: 700; color: var(--card-blue); font-size: 0.95rem; margin-bottom: 6px; }
+    .tagline-script {
+      font-family: "Caveat", cursive;
+      font-size: 1.55rem;
+      color: var(--ink);
+      border-bottom: 2px solid var(--card-yellow);
+      display: inline-block;
+      padding-bottom: 2px;
+      margin: 6px 0 18px;
+    }
+    .color-panel {
+      border-radius: var(--radius);
+      border: 2px solid var(--line);
+      background: #fff;
+      box-shadow: var(--shadow);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; height: 96px; }
+    .swatch { border-radius: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .pill-card {
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .icon-box {
+      width: 66px; height: 66px; border-radius: 999px;
+      margin: 0 auto 12px;
+      display: grid; place-items: center;
+    }
+    .order-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; align-items: start; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: 0.86rem; font-weight: 700; }
+    input, select, textarea { width: 100%; padding: 11px 13px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); font: inherit; color: var(--ink); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 999px; border: 2px solid transparent; font-weight: 700; cursor: pointer; text-decoration: none; }
+    .btn-red { background: var(--card-red); color: #fff; }
+    .btn-blue { background: var(--card-blue); color: #fff; }
+    .btn-ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+    .preview { white-space: pre-line; background: #fff8e7; border: 2px dashed var(--card-yellow); border-radius: 18px; padding: 14px; font-size: 0.88rem; min-height: 210px; }
+    .rainbow-strip {
+      margin-top: 28px;
+      height: 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--card-red) 0 25%, var(--card-yellow) 25% 50%, var(--card-green) 50% 75%, var(--card-blue) 75% 100%);
+    }
+    footer { padding: 20px 0 36px; color: var(--muted); font-size: 0.9rem; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .info-row {
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .social-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .social-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      display: inline-grid;
+      place-items: center;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 860px) {
+      .hero-grid, .order-grid, .form-grid, .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body dir="rtl">
+  <header>
+    <div class="container nav">
+      <div class="logo-lockup">
+        <span><span class="pat">پات</span><span class="w">و</span><span class="mat">مات</span></span>
+      </div>
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="ckb" type="button">کوردی</button>
+        <button class="lang-btn" data-lang="ar" type="button">العربية</button>
+        <button class="lang-btn" data-lang="fa" type="button">فارسی</button>
+        <button class="lang-btn" data-lang="en" type="button">English</button>
+        <button class="lang-btn" data-lang="tr" type="button">Türkçe</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <div class="hero-grid">
+        <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+          <div class="hero-slogan" id="heroSlogan"></div>
+          <h1 id="heroTitle" style="margin:0 0 6px;font-size:clamp(1.6rem,3vw,2.25rem)"></h1>
+          <div class="tagline-script">LITTLE NEEDS BIG HAPPINESS</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-red" href="#order" id="ctaOrder"></a>
+            <a class="btn btn-ghost" href="#cats" id="ctaCats"></a>
+            <button class="btn btn-ghost" type="button" id="btnCopyUrl">URL</button>
+          </div>
+        </div>
+
+        <div class="color-panel">
+          <div class="swatches" aria-hidden="true">
+            <div class="swatch" style="background:var(--card-blue)"></div>
+            <div class="swatch" style="background:var(--card-pink)"></div>
+            <div class="swatch" style="background:var(--card-yellow)"></div>
+            <div class="swatch" style="background:var(--card-green)"></div>
+          </div>
+          <div>
+            <div style="font-weight:700;font-size:1.15rem" id="panelTitle"></div>
+            <div style="color:var(--muted);font-size:0.92rem;margin-top:4px" id="panelSub"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cats">
+      <h2 id="catsTitle" style="margin:0 0 12px"></h2>
+      <div class="grid">
+        <div class="pill-card" style="border-color:rgba(59,125,216,0.35)">
+          <div class="icon-box" style="background:var(--card-blue)">
+            <svg viewBox="0 0 36 36" width="34" height="34" fill="#fff" aria-hidden="true">
+              <path d="M12 7l6 3 6-3 6 5-3 5-3-2v15H12V15l-3 2-3-5 6-5z"/>
+            </svg>
+          </div>
+          <h3 id="c1" style="margin:0 0 6px"></h3>
+          <p id="c1d" style="margin:0;color:var(--muted)"></p>
+        </div>
+
+        <div class="pill-card" style="border-color:rgba(220,91,140,0.35)">
+          <div class="icon-box" style="background:var(--card-pink)">
+            <svg viewBox="0 0 36 36" width="34" height="34" fill="#fff" aria-hidden="true">
+              <circle cx="11.5" cy="11.5" r="4.2"/>
+              <circle cx="24.5" cy="11.5" r="4.2"/>
+              <circle cx="18" cy="19.5" r="8.5"/>
+            </svg>
+          </div>
+          <h3 id="c2" style="margin:0 0 6px"></h3>
+          <p id="c2d" style="margin:0;color:var(--muted)"></p>
+        </div>
+
+        <div class="pill-card" style="border-color:rgba(242,190,34,0.45)">
+          <div class="icon-box" style="background:var(--card-yellow)">
+            <svg viewBox="0 0 36 36" width="34" height="34" fill="#fff" aria-hidden="true">
+              <rect x="14" y="5" width="8" height="4" rx="2"/>
+              <path d="M12.5 11.5h11l2.5 5.5v12a2 2 0 0 1-2 2h-12a2 2 0 0 1-2-2v-12l2.5-5.5z"/>
+            </svg>
+          </div>
+          <h3 id="c3" style="margin:0 0 6px"></h3>
+          <p id="c3d" style="margin:0;color:var(--muted)"></p>
+        </div>
+
+        <div class="pill-card" style="border-color:rgba(69,168,107,0.35)">
+          <div class="icon-box" style="background:var(--card-green)">
+            <svg viewBox="0 0 36 36" width="34" height="34" fill="#fff" aria-hidden="true">
+              <path d="M7 14h15c4.5 0 7.5 3.2 7.5 7.5H14L7 14z"/>
+              <circle cx="14.5" cy="27.5" r="2.8"/>
+              <circle cx="25.5" cy="27.5" r="2.8"/>
+            </svg>
+          </div>
+          <h3 id="c4" style="margin:0 0 6px"></h3>
+          <p id="c4d" style="margin:0;color:var(--muted)"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="order">
+      <h2 id="orderTitle" style="margin:0 0 12px"></h2>
+      <div class="order-grid">
+        <form class="card form-grid" id="orderForm">
+          <div class="field">
+            <label for="buyerName" id="lblName"></label>
+            <input id="buyerName" type="text" required />
+          </div>
+          <div class="field">
+            <label for="phone" id="lblPhone"></label>
+            <input id="phone" type="tel" required placeholder="0750..." />
+          </div>
+          <div class="field">
+            <label for="catSelect" id="lblCat"></label>
+            <select id="catSelect"></select>
+          </div>
+          <div class="field">
+            <label for="packMode" id="lblPack"></label>
+            <select id="packMode"></select>
+          </div>
+          <div class="field">
+            <label for="qty" id="lblQty"></label>
+            <input id="qty" type="number" min="1" value="10" />
+          </div>
+          <div class="field">
+            <label for="city" id="lblCity"></label>
+            <input id="city" type="text" />
+          </div>
+          <div class="field full">
+            <label for="notes" id="lblNotes"></label>
+            <textarea id="notes" rows="2"></textarea>
+          </div>
+          <div class="field full" style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-blue" type="submit" id="btnSend"></button>
+            <button class="btn btn-ghost" type="button" id="btnCopy"></button>
+          </div>
+        </form>
+        <div class="card">
+          <h3 id="prevTitle" style="margin:0 0 10px"></h3>
+          <div class="preview" id="preview"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="rainbow-strip" aria-hidden="true"></div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <a class="info-row" href="tel:07510636494"><span class="ltr-num">0751 063 6494</span></a>
+        <div class="info-row">
+          <span class="social-icons" aria-hidden="true">
+            <span class="social-badge" style="background:#f2be22;color:#252940">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 3a5.5 5.5 0 0 0-5.5 5.5v2.2c0 .6-.3 1.2-.8 1.6l-.8.6c-.7.5-.6 1.5.2 1.8l1.6.6c.5.2.8.6.9 1.1.2 1 1 1.7 2 1.7.7 0 1.4-.3 1.9-.7.4-.3.9-.3 1.3 0 .5.4 1.2.7 1.9.7 1 0 1.8-.7 2-1.7.1-.5.4-.9.9-1.1l1.6-.6c.8-.3.9-1.3.2-1.8l-.8-.6c-.5-.4-.8-1-.8-1.6V8.5A5.5 5.5 0 0 0 12 3z"/></svg>
+            </span>
+            <span class="social-badge" style="background:#dc5b8c">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span class="social-badge" style="background:#252940">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M15.5 3h2.7c.3 1.8 1.3 3.1 3.3 3.6v2.7c-1.3 0-2.4-.4-3.3-1v6.9a6.2 6.2 0 1 1-6.2-6.2c.4 0 .8 0 1.2.1v2.8a3.4 3.4 0 1 0 2.3 3.3V3z"/></svg>
+            </span>
+          </span>
+          <span class="ltr-num">patumat.show</span>
+        </div>
+        <div class="info-row"><span id="addrVal"></span></div>
+      </div>
+      <div class="footer-bottom">
+        <span id="footerText"></span>
+        <a class="btn btn-red" href="https://wa.me/9647510636494" target="_blank" rel="noopener noreferrer" id="footerWa"></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const DEFAULT_WA = "9647510636494";
+    let lang = "ckb";
+
+    const I18N = {
+      ckb: {
+        dir: "rtl", heroSlogan: "KIDS STORE",
+        heroTitle: "پات و مات",
+        ctaOrder: "واتسئەپ", ctaCats: "بەشەکان",
+        panelTitle: "PAT U MAT", panelSub: "60m Road",
+        addrVal: "شەقامی 60 مەتری، نێوان ترافیکی ئێسکان و نیو ستی",
+        catsTitle: "بەشەکان",
+        c1: "جل و بەرگ", c1d: "",
+        c2: "یاری", c2d: "",
+        c3: "پێداویستی", c3d: "",
+        c4: "سیستەمی منداڵان", c4d: "",
+        orderTitle: "واتسئەپ",
+        lblName: "ناو", namePh: "", lblPhone: "مۆبایل", phonePh: "0750...",
+        lblCat: "بەش", lblPack: "جۆر", lblQty: "ژمارە",
+        lblCity: "شار", cityPh: "", lblNotes: "تێبینی", notesPh: "",
+        btnSend: "ناردن", btnCopy: "کۆپی", copied: "OK",
+        prevTitle: "WhatsApp", footerText: "PAT U MAT", footerWa: "واتسئەپ",
+        cats: ["جل و بەرگ", "یاری", "پێداویستی", "سیستەمی منداڵان"],
+        packs: ["پەک", "کارتۆن", "لیست"]
+      },
+      ar: {
+        dir: "rtl", heroSlogan: "KIDS STORE",
+        heroTitle: "بات ومات",
+        ctaOrder: "واتساب", ctaCats: "الأقسام",
+        panelTitle: "PAT U MAT", panelSub: "60m Road",
+        addrVal: "شارع 60 م، بين تقاطع إسکان و نیو سیتی",
+        catsTitle: "الأقسام",
+        c1: "الملابس", c1d: "",
+        c2: "الألعاب", c2d: "",
+        c3: "المستلزمات", c3d: "",
+        c4: "عربات الأطفال", c4d: "",
+        orderTitle: "واتساب",
+        lblName: "الاسم", namePh: "", lblPhone: "الهاتف", phonePh: "0750...",
+        lblCat: "القسم", lblPack: "النوع", lblQty: "العدد",
+        lblCity: "المدينة", cityPh: "", lblNotes: "ملاحظات", notesPh: "",
+        btnSend: "إرسال", btnCopy: "نسخ", copied: "OK",
+        prevTitle: "WhatsApp", footerText: "PAT U MAT", footerWa: "واتساب",
+        cats: ["الملابس", "الألعاب", "المستلزمات", "عربات الأطفال"],
+        packs: ["باقة", "كراتين", "قائمة"]
+      },
+      fa: {
+        dir: "rtl", heroSlogan: "KIDS STORE",
+        heroTitle: "پات و مات",
+        ctaOrder: "واتس‌اپ", ctaCats: "بخش‌ها",
+        panelTitle: "PAT U MAT", panelSub: "60m Road",
+        addrVal: "بلوار ۶۰ متری، بین تقاطع اسکان و نیو سیتی",
+        catsTitle: "بخش‌ها",
+        c1: "پوشاک", c1d: "",
+        c2: "اسباب‌بازی", c2d: "",
+        c3: "لوازم کودک", c3d: "",
+        c4: "کالسکه و حمل", c4d: "",
+        orderTitle: "واتس‌اپ",
+        lblName: "نام", namePh: "", lblPhone: "تلفن", phonePh: "0750...",
+        lblCat: "بخش", lblPack: "نوع", lblQty: "تعداد",
+        lblCity: "شهر", cityPh: "", lblNotes: "توضیحات", notesPh: "",
+        btnSend: "ارسال", btnCopy: "کپی", copied: "OK",
+        prevTitle: "WhatsApp", footerText: "PAT U MAT", footerWa: "واتس‌اپ",
+        cats: ["پوشاک", "اسباب‌بازی", "لوازم کودک", "کالسکه و حمل"],
+        packs: ["پک", "کارتن", "لیست"]
+      },
+      en: {
+        dir: "ltr", heroSlogan: "KIDS STORE",
+        heroTitle: "PAT U MAT",
+        ctaOrder: "WhatsApp", ctaCats: "Sections",
+        panelTitle: "PAT U MAT", panelSub: "60m Road",
+        addrVal: "60m Road, between Iskan & New City",
+        catsTitle: "Sections",
+        c1: "Apparel", c1d: "",
+        c2: "Toys", c2d: "",
+        c3: "Baby Care", c3d: "",
+        c4: "Strollers", c4d: "",
+        orderTitle: "WhatsApp",
+        lblName: "Name", namePh: "", lblPhone: "Phone", phonePh: "0750...",
+        lblCat: "Section", lblPack: "Type", lblQty: "Qty",
+        lblCity: "City", cityPh: "", lblNotes: "Notes", notesPh: "",
+        btnSend: "Send", btnCopy: "Copy", copied: "OK",
+        prevTitle: "WhatsApp", footerText: "PAT U MAT", footerWa: "WhatsApp",
+        cats: ["Apparel", "Toys", "Baby Care", "Strollers"],
+        packs: ["Bundle", "Cases", "List"]
+      },
+      tr: {
+        dir: "ltr", heroSlogan: "KIDS STORE",
+        heroTitle: "PAT U MAT",
+        ctaOrder: "WhatsApp", ctaCats: "Bölümler",
+        panelTitle: "PAT U MAT", panelSub: "60m Road",
+        addrVal: "60m Yolu, Iskan ve New City kavşakları arası",
+        catsTitle: "Bölümler",
+        c1: "Giyim", c1d: "",
+        c2: "Oyuncak", c2d: "",
+        c3: "Bakım Ürünleri", c3d: "",
+        c4: "Bebek Arabası", c4d: "",
+        orderTitle: "WhatsApp",
+        lblName: "Ad", namePh: "", lblPhone: "Telefon", phonePh: "0750...",
+        lblCat: "Bölüm", lblPack: "Tür", lblQty: "Adet",
+        lblCity: "Şehir", cityPh: "", lblNotes: "Notlar", notesPh: "",
+        btnSend: "Gönder", btnCopy: "Kopyala", copied: "OK",
+        prevTitle: "WhatsApp", footerText: "PAT U MAT", footerWa: "WhatsApp",
+        cats: ["Giyim", "Oyuncak", "Bakım Ürünleri", "Bebek Arabası"],
+        packs: ["Paket", "Koli", "Liste"]
+      }
+    };
+
+    function fillSelect(id, items) {
+      const el = document.getElementById(id);
+      const prev = el.value;
+      el.innerHTML = items.map(v => `<option value="${v}">${v}</option>`).join("");
+      if (items.includes(prev)) el.value = prev;
+    }
+
+    function buildMsg() {
+      return [
+        "PAT U MAT",
+        document.getElementById("buyerName").value.trim() || "-",
+        document.getElementById("phone").value.trim() || "-",
+        document.getElementById("catSelect").value,
+        document.getElementById("packMode").value,
+        document.getElementById("qty").value || "-",
+        document.getElementById("city").value.trim() || "-",
+        document.getElementById("notes").value.trim() || "-"
+      ].join("\n");
+    }
+
+    function updatePreview() {
+      document.getElementById("preview").textContent = buildMsg();
+    }
+
+    function applyLang(nextLang) {
+      lang = nextLang;
+      const t = I18N[lang] || I18N.ckb;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+      document.body.dir = t.dir;
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+
+      Object.entries(t).forEach(([k, v]) => {
+        if (typeof v === "string") {
+          const el = document.getElementById(k);
+          if (el) el.textContent = v;
+        }
+      });
+
+      document.getElementById("buyerName").placeholder = t.namePh;
+      document.getElementById("phone").placeholder = t.phonePh;
+      document.getElementById("city").placeholder = t.cityPh;
+      document.getElementById("notes").placeholder = t.notesPh;
+      fillSelect("catSelect", t.cats);
+      fillSelect("packMode", t.packs);
+      updatePreview();
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => btn.addEventListener("click", () => applyLang(btn.dataset.lang)));
+    document.getElementById("orderForm").addEventListener("input", updatePreview);
+    document.getElementById("orderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      window.open(`https://wa.me/${DEFAULT_WA}?text=${encodeURIComponent(buildMsg())}`, "_blank", "noopener,noreferrer");
+    });
+    document.getElementById("btnCopyUrl").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(window.location.href); } catch {}
+    });
+    document.getElementById("btnCopy").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildMsg());
+        alert(I18N[lang].copied);
+      } catch {}
+    });
+
+    applyLang("ckb");
+  </script>
+</body>
+</html>
